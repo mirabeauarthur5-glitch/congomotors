@@ -6,6 +6,19 @@
   CM.reduce=reduce;
   CM.esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
   CM.waLink=function(text){return "https://wa.me/"+cfg.wa+"?text="+encodeURIComponent(text)};
+  /* Android : ouvrir l'application WhatsApp classique (com.whatsapp) plutôt que WhatsApp Business.
+     Si elle n'est pas installée, Chrome retombe sur le lien wa.me. iPhone/ordinateur : lien wa.me normal. */
+  var android=/Android/i.test(navigator.userAgent);
+  CM.waApp=function(url){
+    if(!android)return url;
+    var m=url.match(/wa\.me\/(\d+)(?:\?text=([^#]*))?/);if(!m)return url;
+    return "intent://send/?phone="+m[1]+(m[2]?"&text="+m[2]:"")+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+  };
+  CM.openWa=function(url){if(android)location.href=CM.waApp(url);else window.open(url,"_blank","noopener")};
+  if(android)document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href*="wa.me/"]');if(!a||e.defaultPrevented)return;
+    e.preventDefault();location.href=CM.waApp(a.href);
+  });
   var WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 3.6 17l-1.6 5 5.1-1.6A9.9 9.9 0 1 0 12.04 2zm5.8 14c-.25.7-1.4 1.3-1.9 1.35-.5.05-1 .25-3.3-.7-2.8-1.15-4.6-4-4.75-4.2-.13-.2-1.1-1.5-1.1-2.8s.7-1.95.95-2.2c.25-.27.53-.33.7-.33h.5c.17 0 .38-.07.6.45l.8 2c.07.15.1.3 0 .5-.1.2-.15.3-.3.47l-.43.5c-.14.15-.3.3-.13.6.17.3.75 1.25 1.6 2 1.1.97 2 1.27 2.3 1.4.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15l2 1c.28.13.46.2.53.3.07.1.07.65-.18 1.35z"/></svg>';
   CM.WA=WA;
   var NAV=[["index.html","Accueil"],["showroom.html","Showroom"],["location.html","Location"],["recherche.html","Recherche sur mesure"],["a-propos.html","À propos"],["contact.html","Contact"]];
@@ -74,7 +87,7 @@
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){(x.target.__rv||x.target).classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
     els.forEach(function(e){var t=e;if(e.hasAttribute("data-img-reveal")&&e.parentElement){t=e.parentElement;t.__rv=e}io.observe(t)});
   };
-  CM.toWhatsApp=function(summary,type,text){CM.store.logRequest({type:type,summary:summary,message:text});window.open(CM.waLink(text),"_blank","noopener")};
+  CM.toWhatsApp=function(summary,type,text){CM.store.logRequest({type:type,summary:summary,message:text});CM.openWa(CM.waLink(text))};
 
   header();footer();
   document.addEventListener("DOMContentLoaded",function(){CM.reveal()});
