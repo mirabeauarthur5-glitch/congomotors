@@ -49,17 +49,24 @@
   if(arrived){
     gsap.to(pt,{yPercent:-100,duration:.9,ease:"power4.inOut",delay:.05,onStart:go,onComplete:function(){pt.classList.remove("cover");gsap.set(pt,{yPercent:100})}});
   }else if(home&&!seen){
+    /* Préchargeur : le nom monte lettre par lettre, compteur, puis double rideau (ivoire puis noir) */
     var L=d.createElement("div");L.className="loader";L.setAttribute("aria-hidden","true");
-    L.innerHTML='<div class="loader-in"><img src="assets/congomotors-logo-reference.jpg" alt="" width="96" height="96"><div class="ln"><i></i></div><span class="tg">Votre rêve, notre mission</span></div><span class="ct">0</span>';
+    var word="CongoMotors".split("").map(function(ch,i){return '<span'+(i>=5?' class="g"':'')+'>'+ch+'</span>'}).join("");
+    L.innerHTML='<div class="lp lp2"></div><div class="lp lp1"></div><div class="loader-in"><div><div class="wm">'+word+'</div><div class="tg"><span>Votre rêve, notre mission</span></div></div></div>'+
+      '<div class="foot"><span>Pointe-Noire · Brazzaville</span><span class="ct">00</span></div><span class="bar"></span>';
     d.body.appendChild(L);
     if(CM.lenis)CM.lenis.stop();
-    var c={v:0},ct=L.querySelector(".ct");
-    gsap.timeline()
-      .from(L.querySelector("img"),{scale:.6,opacity:0,duration:.8,ease:"power3.out"})
-      .to(c,{v:100,duration:1.3,ease:"power2.inOut",onUpdate:function(){ct.textContent=Math.round(c.v)}},0)
-      .to(L.querySelector(".ln i"),{scaleX:1,duration:1.3,ease:"power2.inOut"},0)
-      .to(L.querySelector(".loader-in"),{y:-30,opacity:0,duration:.5,ease:"power2.in"},"+=.1")
-      .to(L,{clipPath:"inset(0 0 100% 0)",duration:.9,ease:"power4.inOut",onStart:function(){setTimeout(go,250)},onComplete:function(){L.remove();if(CM.lenis)CM.lenis.start()}},"-=.2");
+    var c={v:0},ct=L.querySelector(".ct"),chars=L.querySelectorAll(".wm span");
+    gsap.timeline({defaults:{ease:"expo.out"}})
+      .from(chars,{yPercent:115,rotate:8,duration:1.1,stagger:.045})
+      .from(L.querySelector(".tg span"),{yPercent:120,duration:.9},.35)
+      .from(L.querySelector(".foot"),{opacity:0,y:10,duration:.8},.2)
+      .to(c,{v:100,duration:1.6,ease:"power2.inOut",onUpdate:function(){ct.textContent=String(Math.round(c.v)).padStart(2,"0")}},.1)
+      .to(L.querySelector(".bar"),{scaleX:1,duration:1.6,ease:"power2.inOut"},.1)
+      .to(chars,{yPercent:-115,duration:.7,stagger:.025,ease:"power3.in"},"+=.15")
+      .to([L.querySelector(".tg span"),L.querySelector(".foot"),L.querySelector(".bar")],{opacity:0,duration:.4},"<")
+      .to(L.querySelector(".lp1"),{yPercent:-100,duration:.9,ease:"power4.inOut"},"-=.2")
+      .to(L.querySelector(".lp2"),{yPercent:-100,duration:.9,ease:"power4.inOut",onStart:function(){setTimeout(go,150)},onComplete:function(){L.remove();if(CM.lenis)CM.lenis.start()}},"-=.72");
   }else go();
 
   /* Liens internes : rideau qui descend avant de changer de page */
@@ -72,6 +79,22 @@
     setTimeout(function(){location.href=h},1200);
   });
   window.addEventListener("pageshow",function(e){if(e.persisted)gsap.set(pt,{yPercent:100})});
+
+  /* Apparitions au défilement (pages internes) : titres en masque, éléments en cascade, images zoomées */
+  if(!home)CM.onReady(function(){setTimeout(appear,0)});
+  function appear(){
+    d.querySelectorAll("main .sec h2, main .vd h2, main .two h2").forEach(function(h){
+      if(h.querySelector(".mask,.rv-ln"))return;
+      h.innerHTML=h.innerHTML.trim().split(/\s+/).map(function(w){return '<span class="rv-ln" style="display:inline-block;margin-right:.24em"><span>'+w+'</span></span>'}).join("");
+      gsap.from(h.querySelectorAll(".rv-ln>span"),{yPercent:115,duration:1.1,stagger:.06,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%",once:true}});
+    });
+    var items=[].filter.call(d.querySelectorAll("main .grid>*, main .list-plain li, main .steps li, main .notice:not(.pagehead .notice), main form .field, main .spec tr, main .vd-info>*, main .empty:not([hidden])"),function(e){return !e.closest("[data-rv]")&&!e.closest(".pagehead")});
+    if(items.length){gsap.set(items,{y:36,opacity:0});
+      ScrollTrigger.batch(items,{start:"top 92%",once:true,onEnter:function(b){gsap.to(b,{y:0,opacity:1,duration:.9,stagger:.07,ease:"power3.out",overwrite:true,clearProps:"transform"})}});}
+    d.querySelectorAll("main .gal-main img, main .vmedia img").forEach(function(img){
+      gsap.from(img,{scale:1.18,duration:1.6,ease:"expo.out",scrollTrigger:{trigger:img,start:"top 92%",once:true}})});
+    ScrollTrigger.refresh();
+  }
 
   /* Titres des pages internes : lettres qui montent */
   CM.onReady(function(){

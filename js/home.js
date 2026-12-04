@@ -34,17 +34,23 @@
   var mm=gsap.matchMedia();
 
   /* État initial caché tant que le préchargeur tourne */
-  gsap.set(".hero h1 .ln>span",{yPercent:110});
-  gsap.set("[data-hero]",{y:18,opacity:0});
-  gsap.set(".hero-media",{clipPath:"inset(30% 30% 0% 30% round 28px)"});
+  gsap.set(".hero h1 .ln>span",{yPercent:115,rotate:3});
+  gsap.set("[data-hero]",{y:24,opacity:0});
+  gsap.set(".hero-media",{clipPath:"inset(100% "+gut()+"px 0% "+gut()+"px round 28px)"});
+  gsap.set(".hero-media video,.hero-fallback",{scale:1.35});
+  gsap.set("#hdr",{yPercent:-100,opacity:0});
 
   CM.onReady(function(){
-    var tl=gsap.timeline({defaults:{ease:"power4.out"}});
-    tl.to(".hero h1 .ln>span",{yPercent:0,duration:1.2,stagger:.12})
-      .to("[data-hero]",{y:0,opacity:1,duration:.9,stagger:.1},"-=.8")
-      .to(".hero-media",{clipPath:"inset(0% "+gut()+"px 0% "+gut()+"px round 28px)",duration:1.4,ease:"expo.inOut",clearProps:"clipPath"},.2)
-      .from(".hero-fallback img",{scale:.4,opacity:0,rotate:-30,duration:1.4,ease:"expo.out"},.9)
-      .from(".hero-badge,.hero-note",{opacity:0,duration:.8},1.2)
+    var tl=gsap.timeline({defaults:{ease:"expo.out"}});
+    tl.to("#hdr",{yPercent:0,opacity:1,duration:1.1,clearProps:"transform,opacity"},0)
+      .to(".hero h1 .ln>span",{yPercent:0,rotate:0,duration:1.4,stagger:.1},.05)
+      .to("[data-hero]",{y:0,opacity:1,duration:1.1,stagger:.08},.35)
+      /* la vidéo monte du bas et se « dézoome » */
+      .to(".hero-media",{clipPath:"inset(0% "+gut()+"px 0% "+gut()+"px round 28px)",duration:1.6,ease:"expo.inOut",clearProps:"clipPath"},.25)
+      .to(".hero-media video,.hero-fallback",{scale:1,duration:2.2,ease:"expo.out",clearProps:"transform"},.55)
+      .from(".hero-badge",{scale:0,rotate:-120,opacity:0,duration:1.2,ease:"back.out(1.6)"},1.2)
+      .from(".hero-ctrl,.hero-note",{opacity:0,y:10,duration:.6},1.4)
+      .from(".marquee",{opacity:0,y:20,duration:.9,ease:"power3.out"},1.1)
       .add(scrollFx);
   });
   function gut(){return parseFloat(getComputedStyle(d.querySelector(".wrap")).paddingLeft)||24}
