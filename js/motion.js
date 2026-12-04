@@ -18,6 +18,14 @@
   root.classList.remove("pt-in");
   if(reduce||!window.gsap){go();return}
   gsap.registerPlugin(ScrollTrigger);
+  /* Mobile : ne pas tout recalculer quand la barre d'adresse apparaît/disparaît (cause de sauts) */
+  ScrollTrigger.config({ignoreMobileResize:true});
+  /* Vidéos : lecture seulement quand elles sont visibles (moins de travail pour le processeur) */
+  if("IntersectionObserver" in window){
+    var vio=new IntersectionObserver(function(en){en.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(!v.dataset.userPaused&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused)v.pause()})},{threshold:.05});
+    d.querySelectorAll("video[autoplay]").forEach(function(v){vio.observe(v)});
+  }
 
   /* Défilement fluide (Lenis) synchronisé avec ScrollTrigger */
   if(window.Lenis){

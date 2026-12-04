@@ -22,7 +22,7 @@
     if(!CM.reduce){var p=vid.play();if(p&&p.catch)p.catch(function(){tog.textContent="Lecture";tog.setAttribute("aria-label","Lancer la vidéo")})}
     else{tog.textContent="Lecture";tog.setAttribute("aria-label","Lancer la vidéo")}});
   setTimeout(function(){if(vid.readyState===0&&vid.networkState===3)fallback()},1200);
-  tog.addEventListener("click",function(){if(vid.paused){vid.play();tog.textContent="Pause";tog.setAttribute("aria-label","Mettre la vidéo en pause")}else{vid.pause();tog.textContent="Lecture";tog.setAttribute("aria-label","Lancer la vidéo")}});
+  tog.addEventListener("click",function(){if(vid.paused){delete vid.dataset.userPaused;vid.play();tog.textContent="Pause";tog.setAttribute("aria-label","Mettre la vidéo en pause")}else{vid.dataset.userPaused="1";vid.pause();tog.textContent="Lecture";tog.setAttribute("aria-label","Lancer la vidéo")}});
 
   /* Manifeste : découpage en mots (allumés au défilement) */
   var man=d.getElementById("manif");
