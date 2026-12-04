@@ -397,3 +397,40 @@ html,body{overflow-x:clip}
 a.more{display:inline-flex;align-items:center;min-height:44px}
 .ftr li a,.legal a,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
 .list-plain a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ===== Clédor — mascotte (clé de voiture concierge) ===== */
+.mk{display:block;width:100%;height:100%;overflow:visible}
+.mk path,.mk circle,.mk ellipse,.mk rect{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mk-body,.mk-blade,.mk-hand{fill:var(--surface)}
+.mk-arm{fill:none;stroke-width:5!important}
+.mk-ring{fill:none;stroke:var(--gold)!important;stroke-width:5!important}
+.mk-link,.mk-brow,.mk-smile,.mk-groove,.mk-shine{fill:none}
+.mk-groove{stroke-width:2!important;opacity:.3}
+.mk-shine{stroke-width:2.5!important;opacity:.25}
+.mk-white{fill:#fff;stroke-width:2.5!important}
+.mk-iris{fill:var(--gold);stroke:none!important}
+.mk-dot{fill:var(--ink);stroke:none!important}
+.mk-glint{fill:#fff;stroke:none!important}
+.mk .mk-lid{fill:var(--surface);stroke:none}
+.mk-cheek{fill:var(--gold-soft);stroke:none!important}
+.mk-btn{fill:var(--ink);stroke:none!important;opacity:.85}
+.mk-widget{position:fixed;right:86px;bottom:14px;z-index:91;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.mk-widget>*{pointer-events:auto}
+.mk-open{width:64px;height:68px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(20,21,25,.25))}
+.mk-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:16px}
+.mk-bubble{position:relative;width:min(290px,calc(100vw - 40px));margin:0 -68px 10px 0;padding:18px 18px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 6px 18px;box-shadow:0 30px 60px -20px rgba(20,21,25,.35)}
+.mk-bubble[hidden]{display:none}
+.mk-bubble p{margin:0 22px 14px 0;font:500 15px/1.45 "Manrope",sans-serif}
+.mk-close{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:var(--bg-2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.mk-close:hover{background:var(--ink);color:var(--ivory)}
+.mk-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--gold);color:var(--night);font:700 12px "Manrope";letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.mk-cta svg{width:16px;height:16px;fill:currentColor}
+.mk-cta:hover{background:var(--ink);color:var(--gold)}
+[data-mascot]{width:clamp(120px,14vw,180px);aspect-ratio:140/150;cursor:pointer}
+.cta [data-mascot]{position:absolute;right:clamp(24px,6vw,110px);top:clamp(30px,5vw,80px)}
+.cta [data-mascot] .mk{filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.empty [data-mascot]{margin:0 auto 18px;width:110px}
+@media (max-width:860px){.cta [data-mascot]{position:static;margin:28px 0 0;width:120px}}
+@media (max-width:640px){.mk-widget{right:80px;bottom:12px}.mk-open{width:54px;height:58px}.mk-bubble{margin-right:-60px}}
+@media print{.mk-widget{display:none}}
+.cta .mk-arm,.cta .mk-hand{stroke:var(--ivory)!important}
