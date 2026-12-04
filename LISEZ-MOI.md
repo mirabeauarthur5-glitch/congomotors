@@ -1,16 +1,14 @@
 # CongoMotors — Black Label Premium Automotive Showroom
 
-Site statique (HTML/CSS/JS, GSAP + ScrollTrigger en local, polices Manrope & Space Grotesk en local). Aucune dépendance réseau.
+Site statique (HTML/CSS/JS, GSAP + ScrollTrigger + Lenis en local, polices Manrope & Space Grotesk en local). Aucune dépendance réseau.
+Thème clair « blanc cassé » (#F5F2EC) noir & or ; animations : préchargeur, défilement fluide, hero vidéo qui s'ouvre au scroll, galerie horizontale épinglée, curseur et boutons magnétiques, transitions de page. Tout est désactivé si `prefers-reduced-motion`.
 Lancer : `python3 -m http.server 8080` puis ouvrir http://localhost:8080 (ou déployer le dossier tel quel sur Vercel/Netlify/Render static).
 
 ## Pages
 index · showroom (51 fiches, recherche + filtres) · vehicule?id=… · location · recherche · a-propos · contact · admin
 
 ## ÉLÉMENTS À FOURNIR (rien n'est inventé)
-1. **Vidéo 360°** : aucune vidéo libre de droits n'a pu être obtenue (accès réseau limité lors de la construction). Déposer
-   `assets/video/hero-360.mp4` (H.264, ≤ 6 Mo, 1280×720, muette), idéalement `hero-360.webm` et `hero-360-poster.jpg`.
-   Elle sera lue automatiquement (muette, bouton Pause). Sans fichier : repli élégant avec le logo et une mention « fichier à fournir ».
-   Une fois la vidéo en place, supprimer la ligne `.hero-note` de `index.html`.
+1. **Vidéos** : `assets/video/hero-360.*` (SUV en rotation, boucle 10 s) et `assets/video/hote-accueil.*` (hôte d'accueil) ont été générées par IA (Weave / Seedance 2.0 Mini, 720p). Le conseiller est un **personnage fictif**. Remplaçables par de vraies vidéos aux mêmes noms (MP4 H.264 + WebM, muettes) et leur image `-poster.jpg`.
 2. **Photographies** des 51 véhicules : aucune photo n'est affichée tant qu'une vraie photo du bon modèle sous licence n'est pas fournie.
    Placer les fichiers dans `assets/images/vehicles/<id>/` (WebP) et les déclarer dans `data/images.js`, ex. :
    `window.CM_IMAGES={"toyota-hilux":["assets/images/vehicles/toyota-hilux/avant.webp", ...]};` — ou les ajouter via l'admin (démo).

@@ -5,71 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CongoMotors — Showroom automobile premium · Pointe-Noire & Brazzaville</title>
 <meta name="description" content="CongoMotors : vente de véhicules, location automobile et recherche personnalisée à Pointe-Noire et Brazzaville.">
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="assets/congomotors-logo-reference.jpg">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem("cm-pt")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header id="hdr"></header>
 <main id="main">
+
 <section class="hero" id="hero" aria-label="Ouverture">
-  <div class="hero-media">
-    <!-- VIDÉO 360° À FOURNIR : déposer assets/video/hero-360.mp4 (+ hero-360.webm, hero-360-poster.jpg). Voir LISEZ-MOI.md. -->
-    <video id="heroVideo" muted playsinline loop preload="metadata" aria-label="Véhicule en rotation à 360 degrés">
-      <source src="assets/video/hero-360.webm" type="video/webm">
-      <source src="assets/video/hero-360.mp4" type="video/mp4">
-    </video>
-    <div class="hero-fallback" aria-hidden="true"><span class="stage"></span><span class="stage s2"></span><span class="stage s3"></span><img src="assets/congomotors-logo-reference.jpg" width="195" height="195" alt=""></div>
-  </div>
-  <div class="hero-shade"></div>
-  <p class="hero-note">Séquence vidéo 360° : fichier à fournir</p>
-  <div class="hero-ctrl"><button id="heroToggle" type="button" aria-label="Mettre la vidéo en pause" hidden>Pause</button></div>
-  <div class="wrap hero-body">
+  <div class="wrap hero-top">
     <p class="eyebrow" data-hero>Pointe-Noire · Brazzaville</p>
-    <h1><span class="ln"><span>L'automobile</span></span><span class="ln"><span>d'exception,</span></span><span class="ln"><span>à votre portée.</span></span></h1>
+    <h1><span class="ln"><span>L'automobile</span></span><span class="ln"><span><span class="gold-w">d'exception,</span></span></span><span class="ln"><span>à votre portée.</span></span></h1>
     <div class="hero-row">
       <p class="lead" data-hero>Achat, location et recherche personnalisée de véhicules. Votre rêve, notre mission.</p>
-      <div class="hero-actions" data-hero><a class="btn solid" href="showroom.html" id="enter">Entrer dans le showroom</a><a class="btn" href="recherche.html">Trouver mon véhicule</a></div>
+      <div class="hero-actions" data-hero><a class="btn solid" href="showroom.html" id="enter" data-magnetic>Entrer dans le showroom</a><a class="btn" href="recherche.html" data-magnetic>Trouver mon véhicule</a></div>
     </div>
   </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
+  <div class="hero-stage">
+    <div class="hero-media">
+      <video id="heroVideo" muted playsinline loop autoplay preload="auto" poster="assets/video/hero-360-poster.jpg" aria-label="Véhicule en rotation à 360 degrés">
+        <source src="assets/video/hero-360.webm" type="video/webm">
+        <source src="assets/video/hero-360.mp4" type="video/mp4">
+      </video>
+      <div class="hero-fallback" aria-hidden="true"><span class="sweep"></span><span class="stage"></span><span class="stage s2"></span><span class="stage s3"></span><img src="assets/congomotors-logo-reference.jpg" width="195" height="195" alt=""><span class="big">CongoMotors</span></div>
+      <div class="hero-shade"></div>
+      <div class="hero-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">Votre rêve · notre mission · </textPath></text></svg><b>✦</b></div>
+      <p class="hero-note">Séquence vidéo 360° : fichier à fournir</p>
+      <div class="hero-ctrl"><button id="heroToggle" type="button" aria-label="Mettre la vidéo en pause" hidden>Pause</button></div>
+    </div>
+  </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
 <section class="sec" id="maison">
-  <div class="wrap two" style="padding:0">
-    <div><p class="eyebrow">La maison</p><h2 style="font-size:clamp(34px,5vw,72px);margin-top:16px"><span class="mask"><span>Votre rêve,</span></span><span class="mask"><span>notre mission.</span></span></h2></div>
-    <div data-rv><p style="color:rgba(244,241,234,.8);font-size:clamp(17px,1.8vw,21px);max-width:52ch">CongoMotors vous accompagne pour acheter un véhicule, en louer un, ou le faire rechercher selon vos critères, à Pointe-Noire et à Brazzaville.</p>
-    <p style="color:var(--muted);margin-top:18px;max-width:52ch">Chaque demande est traitée directement par échange WhatsApp : vous décrivez votre besoin, nous revenons vers vous avec les véhicules, prix et disponibilités confirmés.</p>
-    <a class="btn" style="margin-top:28px" href="a-propos.html">Découvrir CongoMotors</a></div>
+  <div class="wrap">
+    <div class="manif-row">
+      <div class="manif-side"><p class="eyebrow">La maison</p>
+        <figure class="host"><video id="hostVideo" muted playsinline loop autoplay preload="metadata" poster="assets/video/hote-accueil-poster.jpg" aria-label="Un conseiller CongoMotors vous accueille dans le showroom"><source src="assets/video/hote-accueil.webm" type="video/webm"><source src="assets/video/hote-accueil.mp4" type="video/mp4"></video><figcaption><span class="dot"></span>Bienvenue chez CongoMotors</figcaption></figure><p>Chaque demande est traitée directement par échange WhatsApp : vous décrivez votre besoin, nous revenons vers vous avec les véhicules, prix et disponibilités confirmés.</p><a class="btn" style="align-self:flex-start" href="a-propos.html" data-magnetic>Découvrir CongoMotors</a></div>
+      <p class="manif" id="manif">CongoMotors vous accompagne pour acheter un véhicule, en louer un, ou le faire rechercher selon vos critères, à Pointe-Noire et à Brazzaville.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="2">2</span></b><span>villes : Pointe-Noire &amp; Brazzaville</span></div>
+      <div class="stat"><b><span data-count="3">3</span></b><span>services : vente, location, recherche</span></div>
+      <div class="stat"><b><span data-count="8">8</span><sup>k+</sup></b><span>abonnés sur TikTok</span></div>
+      <div class="stat"><b>1<sup>clic</sup></b><span>pour nous écrire sur WhatsApp</span></div>
+    </div>
   </div>
 </section>
 
 <section class="sec band" id="services">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Services</p><h2><span class="mask"><span>Trois façons</span></span><span class="mask"><span>de rouler.</span></span></h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">Services</p><h2><span class="mask"><span>Trois façons</span></span><span class="mask"><span>de rouler.</span></span></h2></div><p>Un interlocuteur unique, du premier message à la remise des clés.</p></div>
     <div class="services">
-      <article class="svc" data-rv><span class="n">01</span><h3>Vente de véhicules</h3><p>Parcourez le showroom et demandez les informations d'un véhicule en un geste, directement sur WhatsApp.</p><a class="more" href="showroom.html">Voir le showroom <i></i></a></article>
-      <article class="svc" data-rv><span class="n">02</span><h3>Location automobile</h3><p>Précisez vos dates, votre ville et le type de véhicule souhaité. Nous confirmons la disponibilité.</p><a class="more" href="location.html">Demander une location <i></i></a></article>
-      <article class="svc" data-rv><span class="n">03</span><h3>Recherche personnalisée</h3><p>Marque, modèle, budget, année : nous recherchons le véhicule qui correspond à votre demande.</p><a class="more" href="recherche.html">Lancer une recherche <i></i></a></article>
+      <article class="svc"><span class="n"><span>01</span><span>Vente</span></span><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 14l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 6v4h-2.5M3 14v4h2.5M3 14h18M8.5 18h7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><h3>Vente de véhicules</h3><p>Parcourez le showroom et demandez les informations d'un véhicule en un geste, directement sur WhatsApp.</p><a class="more" href="showroom.html">Voir le showroom <i></i></a></article>
+      <article class="svc"><span class="n"><span>02</span><span>Location</span></span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></span><h3>Location automobile</h3><p>Précisez vos dates, votre ville et le type de véhicule souhaité. Nous confirmons la disponibilité.</p><a class="more" href="location.html">Demander une location <i></i></a></article>
+      <article class="svc"><span class="n"><span>03</span><span>Sur mesure</span></span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><h3>Recherche personnalisée</h3><p>Marque, modèle, budget, année : nous recherchons le véhicule qui correspond à votre demande.</p><a class="more" href="recherche.html">Lancer une recherche <i></i></a></article>
     </div>
   </div>
 </section>
 
-<section class="sec" id="selection">
+<section class="sec" id="selection" style="padding-bottom:clamp(60px,8vw,110px)">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Sélection</p><h2><span class="mask"><span>Le showroom</span></span><span class="mask"><span>en aperçu.</span></span></h2></div>
-    <div><p>Catalogue d'exemple : prix, années et disponibilités sont à confirmer pour chaque véhicule.</p><a class="btn" style="margin-top:18px" href="showroom.html">Tout le catalogue</a></div></div>
-    <div class="grid" id="featured"></div>
+    <div><p>Catalogue d'exemple : prix, années et disponibilités sont à confirmer pour chaque véhicule.</p><a class="btn" style="margin-top:18px" href="showroom.html" data-magnetic>Tout le catalogue</a></div></div>
+  </div>
+  <div class="hs" id="hs">
+    <div class="hs-track" id="featured"></div>
+    <div class="hs-progress"><i id="hsBar"></i></div>
   </div>
 </section>
 
-<section class="sec band" id="acces">
+<section class="sec dark on-dark" id="process">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Présence</p><h2><span class="mask"><span>Pointe-Noire</span></span><span class="mask"><span>&amp; Brazzaville.</span></span></h2></div><p>Adresses exactes du showroom : à communiquer. Contactez-nous pour convenir d'un rendez-vous.</p></div>
-    <div class="actions"><a class="btn solid wa" target="_blank" rel="noopener" id="homeWa" href="#">WhatsApp</a><a class="btn" href="tel:+242067933469">+242 06 793 34 69</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.tiktok.com/@antonyfranckloufimpou111">TikTok</a><a class="btn ghost" href="contact.html">Page contact</a></div>
+    <div class="sec-head"><div><p class="eyebrow">Comment ça marche</p><h2><span class="mask"><span>Simple,</span></span><span class="mask"><span>direct, humain.</span></span></h2></div><p>Pas de formulaire interminable : tout se passe en conversation.</p></div>
+    <div class="process">
+      <div class="pstep"><span class="k">01</span><h3>Vous décrivez votre besoin</h3><p>Achat, location ou recherche : un message WhatsApp suffit, depuis le site ou votre téléphone.</p></div>
+      <div class="pstep"><span class="k">02</span><h3>Nous vous proposons</h3><p>Nous revenons vers vous avec les véhicules correspondants, leurs prix et leurs disponibilités confirmés.</p></div>
+      <div class="pstep"><span class="k">03</span><h3>On se rencontre</h3><p>Rendez-vous à Pointe-Noire ou à Brazzaville pour finaliser votre projet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="acces">
+  <div class="wrap">
+    <div class="cta on-dark">
+      <p class="eyebrow">Pointe-Noire &amp; Brazzaville</p>
+      <h2><span class="mask"><span>Parlons de votre</span></span><span class="mask"><span><em>prochain véhicule.</em></span></span></h2>
+      <p>Adresses exactes du showroom : à communiquer. Contactez-nous pour convenir d'un rendez-vous.</p>
+      <div class="actions"><a class="btn gold wa" target="_blank" rel="noopener" id="homeWa" href="#" data-magnetic>WhatsApp</a><a class="btn" href="tel:+242067933469" data-magnetic>+242 06 793 34 69</a><a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@antonyfranckloufimpou111">TikTok</a><a class="btn" href="contact.html">Page contact</a></div>
+    </div>
   </div>
 </section>
 </main>
@@ -78,6 +109,8 @@
 <script src="data/images.js"></script>
 <script src="js/store.js"></script>
 <script src="js/common.js"></script>
-<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="js/home.js"></script>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

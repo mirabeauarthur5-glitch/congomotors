@@ -33,7 +33,7 @@
   function footer(){
     var el=document.getElementById("ftr"); if(!el) return;
     el.className="ftr";
-    el.innerHTML='<div class="wrap"><div class="ftr-grid"><div><a class="brand" href="index.html"><img src="assets/congomotors-logo-reference.jpg" width="64" height="64" alt="Logo CongoMotors"></a><p class="small">Vente de véhicules, location automobile et recherche personnalisée. Pointe-Noire &amp; Brazzaville, République du Congo.</p></div>'+
+    el.innerHTML='<div class="wrap"><p class="ftr-big" aria-hidden="true">CongoMotors</p><div class="ftr-grid"><div><a class="brand" href="index.html"><img src="assets/congomotors-logo-reference.jpg" width="64" height="64" alt="Logo CongoMotors"></a><p class="small">Vente de véhicules, location automobile et recherche personnalisée. Pointe-Noire &amp; Brazzaville, République du Congo.</p></div>'+
       '<div><h4>Showroom</h4><ul><li><a href="showroom.html">Catalogue</a></li><li><a href="location.html">Location</a></li><li><a href="recherche.html">Recherche sur mesure</a></li></ul></div>'+
       '<div><h4>Maison</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="admin.html">Administration (démo)</a></li></ul></div>'+
       '<div><h4>Contact</h4><ul><li><a href="tel:+242067933469">'+cfg.phone+'</a></li><li><a target="_blank" rel="noopener" href="'+CM.waLink("Bonjour CongoMotors,")+'">WhatsApp</a></li><li><a target="_blank" rel="noopener" href="'+cfg.tiktok+'">TikTok</a></li><li>'+cfg.cities.join(" · ")+'</li></ul></div></div>'+
