@@ -50,10 +50,11 @@
   function gut(){return parseFloat(getComputedStyle(d.querySelector(".wrap")).paddingLeft)||24}
 
   function scrollFx(){
-    /* Le cadre du hero s'ouvre en plein écran au défilement */
-    gsap.fromTo(".hero-media",{clipPath:function(){return "inset(0% "+gut()+"px 0% "+gut()+"px round 28px)"}},{clipPath:"inset(0% 0px 0% 0px round 0px)",ease:"none",
+    /* Le cadre du hero s'ouvre en plein écran au défilement (souris uniquement : trop lourd sur téléphone) */
+    var touch=matchMedia("(hover:none),(pointer:coarse)").matches;
+    if(!touch)gsap.fromTo(".hero-media",{clipPath:function(){return "inset(0% "+gut()+"px 0% "+gut()+"px round 28px)"}},{clipPath:"inset(0% 0px 0% 0px round 0px)",ease:"none",
       scrollTrigger:{trigger:".hero-stage",start:"top 85%",end:"top top",scrub:true,invalidateOnRefresh:true}});
-    gsap.to(".hero-fallback img",{scale:1.25,ease:"none",scrollTrigger:{trigger:".hero-stage",start:"top bottom",end:"bottom top",scrub:true}});
+    if(!touch)gsap.to(".hero-fallback img",{scale:1.25,ease:"none",scrollTrigger:{trigger:".hero-stage",start:"top bottom",end:"bottom top",scrub:true}});
     gsap.to(".hero-fallback .big",{xPercent:-12,ease:"none",scrollTrigger:{trigger:".hero-stage",start:"top bottom",end:"bottom top",scrub:true}});
     gsap.to(".hero-top",{yPercent:-20,opacity:.3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"40% top",scrub:true}});
 

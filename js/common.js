@@ -70,8 +70,9 @@
   CM.reveal=function(root){
     var els=(root||document).querySelectorAll("[data-img-reveal]:not(.in),[data-rv]:not(.in)");
     if(reduce||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
-    els.forEach(function(e){io.observe(e)});
+    /* une image masquée (clip-path) n'a aucune surface visible : on observe son parent */
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){(x.target.__rv||x.target).classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+    els.forEach(function(e){var t=e;if(e.hasAttribute("data-img-reveal")&&e.parentElement){t=e.parentElement;t.__rv=e}io.observe(t)});
   };
   CM.toWhatsApp=function(summary,type,text){CM.store.logRequest({type:type,summary:summary,message:text});window.open(CM.waLink(text),"_blank","noopener")};
 
