@@ -1,0 +1,4 @@
+# Réglages Cloudflare (inutiles sur Vercel)
+wrangler.jsonc
+.assetsignore
+_headers
